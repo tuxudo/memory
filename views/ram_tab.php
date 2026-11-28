@@ -1,9 +1,4 @@
-<div id="lister" style="font-size: large; float: right;">
-    <a href="/show/listing/memory/memory" title="List">
-        <i class="btn btn-default tab-btn fa fa-list-alt"></i>
-    </a>
-</div>
-<h2><i class="fa fa-memory"></i> <span data-i18n="memory.clienttab_ram"></span></h2>  
+<h2><span data-i18n="memory.clienttab_ram"></span></h2>  
 <div id="ram-content"></div>
 
 <script>
