@@ -1,7 +1,7 @@
 <div class="col-lg-4 col-md-6">
 	<div class="panel panel-default" id="upgradable-memory-widget">
-		<div class="panel-heading" data-container="body">
-			<h3 class="panel-title"><i class="fa fa-microchip"></i>
+		<div class="panel-heading" data-container="body" title="Shows upgradable memory status across all clients. Each entry displays the client name and memory upgrade information.">
+			<h3 class="panel-title"><i class="fa fa-memory"></i>
 			    <span data-i18n="memory.is_memory_upgradeable"></span>
 			    <list-link data-url="/show/listing/memory/memory"></list-link>
 			</h3>

@@ -1,5 +1,11 @@
 <div id="memory-tab"></div>
-<h2 data-i18n="memory.clienttab"></h2>
+
+<div id="lister" style="font-size: large; float: right;">
+    <a href="/show/listing/memory/memory" title="List">
+        <i class="btn btn-default tab-btn fa fa-list-alt"></i>
+    </a>
+</div>
+<h2><i class="fa fa-memory"></i> <span data-i18n="memory.clienttab"></span></h2>
 
 <script>
     $(document).on('appReady', function(){
@@ -27,14 +33,20 @@
                             inforows = inforows + '<tr><th>'+i18n.t('memory.'+prop)+'</th><td>'+d[prop]+'</td></tr>';
                         }
                         else if(prop == 'memorypressure'){
+                            var labelClass = '';
+                            var cntClass = '';
                             if (d[prop] >= 80){
-                                inforows = inforows + '<tr><th>'+i18n.t('memory.'+prop)+"</th><td><span class='badge alert-danger'>"+d[prop]+'% </span></td></tr>';
-                               $('#memory-cnt').text(d[prop]+"%").addClass('alert-danger');
+                                labelClass = 'label label-danger';
+                                cntClass = 'alert-danger';
+                            } else if (d[prop] >= 50){
+                                labelClass = 'label label-warning';
+                                cntClass = 'alert-warning';
                             } else {
-                                inforows = inforows + '<tr><th>'+i18n.t('memory.'+prop)+'</th><td>'+d[prop]+'% </td></tr>';
-                               $('#memory-cnt').text(d[prop]+"%");
+                                labelClass = 'label label-success';
+                                cntClass = 'alert-success';
                             }
-
+                            inforows = inforows + '<tr><th>'+i18n.t('memory.'+prop)+"</th><td><span class='"+labelClass+"'>"+d[prop]+'%</span></td></tr>';
+                            $('#memory-cnt').text(d[prop]+"%").removeClass('alert-danger alert-warning alert-success').addClass(cntClass);
                         }
                         else if(prop == 'swaptotal' || prop == 'swapused' || prop == 'swapfree' || prop == 'swapins' || prop == 'swapouts'){
                             swaprows = swaprows + '<tr><th>'+i18n.t('memory.'+prop)+'</th><td>'+fileSize(d[prop], 2)+'</td></tr>';

@@ -1,0 +1,17 @@
+i18n_title: memory.clienttab_ram
+js_link: module/memory/js/memory
+not_null_column: name
+table:
+  - column: machine.computer_name
+    i18n_header: listing.computername
+    formatter: clientDetail
+    tab_link: ram-tab
+  - column: reportdata.serial_number
+    i18n_header: serial
+  - {i18n_header: memory.name, column: memory.name, filter: memoryColumnSearchFilter}
+  - {i18n_header: memory.dimm_size, column: memory.dimm_size}
+  - {i18n_header: memory.dimm_speed, column: memory.dimm_speed}
+  - {i18n_header: memory.dimm_type, column: memory.dimm_type}
+  - {i18n_header: memory.dimm_status, column: memory.dimm_status, formatter: formatMemoryDimmStatus}
+  - {i18n_header: memory.dimm_manufacturer, column: memory.dimm_manufacturer}
+  - {i18n_header: memory.dimm_ecc_errors, column: memory.dimm_ecc_errors}

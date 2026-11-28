@@ -1,6 +1,7 @@
 <?php
 
 return array(
+    'icon' => 'fa-memory',
     'client_tabs' => array(
         'memory-tab' => array('view' => 'memory_tab', 'i18n' => 'memory.clienttab', 'badge' => 'memory-cnt'),
         'ram-tab' => array('view' => 'ram_tab', 'i18n' => 'memory.clienttab_ram', 'badge' => 'ram-cnt'),

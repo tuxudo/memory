@@ -3,7 +3,7 @@
 <div class="container">
   <div class="row">
 	<div class="col-lg-12">
-	  <h3><span data-i18n="memory.reporttitle"></span> <span id="total-count" class='label label-primary'>…</span></h3>
+	  <h3><?php if (!empty($icon)): ?><?= module_icon_html($icon, isset($icon_mask) ? $icon_mask : null) ?> <?php endif; ?><span data-i18n="memory.clienttab"></span> <span id="total-count" class='label label-primary'>…</span></h3>
 	  <table class="table table-striped table-condensed table-bordered">
 		<thead>
 		  <tr>
@@ -98,7 +98,16 @@
                 // Memory Pressure
                 var memorypressure = $('td:eq(2)', nRow).html();
                 if (memorypressure != "" && (memorypressure)) {
-                    $('td:eq(2)', nRow).text(memorypressure+"%");
+                    var pressureValue = parseFloat(memorypressure);
+                    var labelClass = '';
+                    if (pressureValue >= 80){
+                        labelClass = 'label label-danger';
+                    } else if (pressureValue >= 50){
+                        labelClass = 'label label-warning';
+                    } else {
+                        labelClass = 'label label-success';
+                    }
+                    $('td:eq(2)', nRow).html('<span class="'+labelClass+'">'+memorypressure+'%</span>');
                 } else {
                     $('td:eq(2)', nRow).html('');
                 }
