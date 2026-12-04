@@ -1,5 +1,1 @@
-{
-  "license":"MIT",
-  "name":"tuxudo/memory",
-  "description":"Memory module for munkireport."
-}
+{"require": {"php": "^7.0"}, "license": "MIT", "name": "tuxudo/memory", "description": "Memory module for munkireport."}

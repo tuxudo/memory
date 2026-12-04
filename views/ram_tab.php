@@ -1,5 +1,5 @@
-<div id="ram-tab"></div>
-<h2 data-i18n="memory.clienttab_ram"></h2>
+<h2><span data-i18n="memory.clienttab_ram"></span></h2>  
+<div id="ram-content"></div>
 
 <script>
 $(document).on('appReady', function(){
@@ -7,6 +7,7 @@ $(document).on('appReady', function(){
 		// Set count of memory devices
 		var skipThese = ['name'];
         var memorycapacity = 0
+        var ramSections = [];
 
 		$.each(data, function(i,d){
 
@@ -57,26 +58,15 @@ $(document).on('appReady', function(){
 				}
 			}
             
-            $('#ram-cnt').text(memorycapacity+" GB");
-
-            $('#ram-tab')
-
-            .append($('<div style="max-width:450px;">')
-                .append($('<table>')
-                    .addClass('table table-striped table-condensed')
-                    .append($('<tbody>')
-                        .append(inforows))))
-            
-            .append($('<h4>')
-                .append($('<i>')
-                    .addClass('fa fa-microchip'))
-            .append(' '+d.name))
-            .append($('<div style="max-width:450px;">')
-                .append($('<table>')
-                    .addClass('table table-striped table-condensed')
-                    .append($('<tbody>')
-                        .append(rows))))
+            ramSections.push(
+                '<div style="max-width:450px;"><table class="table table-striped table-condensed"><tbody>' + inforows + '</tbody></table></div>' +
+                '<h4><i class="fa fa-memory"></i> ' + d.name + '</h4>' +
+                '<div style="max-width:450px;"><table class="table table-striped table-condensed"><tbody>' + rows + '</tbody></table></div>'
+            );
 		})
+
+        $('#ram-cnt').text(memorycapacity+" GB");
+        $('#ram-content').html(ramSections.join(''));
 	});
 });
 </script>
